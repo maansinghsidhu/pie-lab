@@ -1,0 +1,6 @@
+Sortie commerciale initiale de PieLab :
+• Canevas interactif de géométrie de moules et pâtons (Rond + Detroit/Romaine Rectangulaire)
+• Mélangeur linéaire de farine double W et préréglages multi-styles
+• Courbe exponentielle de levure froid/ambiant + widget de compte à rebours Glance
+• Raccourcis pour Napolitaine 24h, Plaque Detroit et NY Même Jour
+• Coach IA optionnel, export PDF et Sync Cloud

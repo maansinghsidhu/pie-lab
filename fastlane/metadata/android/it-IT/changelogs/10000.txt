@@ -1,0 +1,6 @@
+Rilascio commerciale iniziale di PieLab:
+• Canvas interattivo di geometria teglie e panetti (Tonda + Detroit/Romana Rettangolare)
+• Miscelatore lineare doppia farina forza W e preset multi-stile
+• Curva esponenziale lievito freddo/ambiente + widget conto alla rovescia Glance
+• Scorciatoie per Napoletana 24h, Teglia Detroit e NY Stesso Giorno
+• Coach IA opzionale, export PDF e Sync Cloud

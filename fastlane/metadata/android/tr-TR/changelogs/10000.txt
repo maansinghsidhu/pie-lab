@@ -1,0 +1,6 @@
+PieLab ilk ticari sürümü:
+• İnteraktif Tepsi & Beze Geometri Tuvali (Yuvarlak + Detroit/Roma Dikdörtgen)
+• W-Güç Doğrusal Çift Un Harmanlayıcı & Çoklu Stil Hazır Ayarları
+• Üstel Soğuk/Oda Sıcaklığı Maya Eğrisi + Glance Geri Sayım Widget'ı
+• Napoli 24s, Detroit Tepsi ve Aynı Gün NY Kısayolları
+• İsteğe bağlı AI Koç, PDF Dışa Aktarım & Bulut Sync

@@ -1,0 +1,8 @@
+PieLab é a bancada de trabalho definitiva para pizzaiolos artesanais e caseiros, projetada para dominar massas de pizza perfeitas (Napolitana, Estilo NY, Detroit e Romana) com precisão científica e funcionamento 100% offline.
+
+PRINCIPAIS RECURSOS:
+• Tela interativa de geometria para assadeiras redondas e retangulares com cálculo de peso de bolas e perfil de crosta.
+• Misturador linear de farinhas duplas por força W e proteína para atingir a reologia ideal.
+• Curva exponencial de fermentação a frio e temperatura ambiente com widget de contagem regressiva no Glance.
+• Atalhos de aplicativo para Napolitana 24h, Assadeira Detroit e NY no mesmo día.
+• Treinador IA opcional de crosta com Gemini 2.5 Flash, exportação de PDF de preparação e sincronização em nuvem.

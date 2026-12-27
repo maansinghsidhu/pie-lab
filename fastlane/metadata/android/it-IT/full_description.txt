@@ -1,0 +1,8 @@
+PieLab è il banco di lavoro di precisione definitivo per pizzaioli casalinghi e professionisti, progettato per padroneggiare l'impasto perfetto per pizza (Napoletana, Stile NY, Detroit e Romana) con rigore scientifico e modalità offline.
+
+CARATTERISTICHE PRINCIPALI:
+• Canvas interattivo di geometria per teglie tonde e rettangolari con calcolo peso panetti e profilo cornicione.
+• Miscelatore lineare a doppia farina per forza W e proteine per una reologia impeccabile.
+• Curva esponenziale di lievitazione a freddo e ambiente con widget conto alla rovescia Glance.
+• Scorciatoie app per Napoletana 24h, Teglia Detroit e NY stesso giorno.
+• Coach IA opzionale del cornicione con Gemini 2.5 Flash, esportazione PDF di preparazione e sincronizzazione cloud.
