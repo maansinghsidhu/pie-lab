@@ -109,11 +109,11 @@ class CrustDiagnosticService(context: Context) {
     ): CrustDiagnosisResult {
         val lower = symptomNotes.lowercase()
         val underProofed =
-            "dense" in lower || "tight" in lower || "spring back" in lower || spec.coldHours < 6
+            spec.coldHours < 6 || listOf("dense", "tight", "spring back").any { it in lower }
         val overProofed =
-            "flat" in lower || "collapse" in lower || "tear" in lower || spec.coldHours > 72
-        val paleBottom = "pale" in lower || "soggy" in lower || "undercooked" in lower
-        val scorchedTop = "burn" in lower || "char" in lower || "dome" in lower
+            spec.coldHours > 72 || listOf("flat", "collapse", "tear").any { it in lower }
+        val paleBottom = listOf("pale", "soggy", "undercooked").any { it in lower }
+        val scorchedTop = listOf("burn", "char", "dome").any { it in lower }
 
         val fermentState =
             when {
@@ -141,7 +141,10 @@ class CrustDiagnosticService(context: Context) {
             }
         val advice =
             buildString {
-                append("Diagnostic preview for ${spec.style.name} (${spec.hydrationPct.toInt()}% hydr, W${spec.targetW}): ")
+                append(
+                    "Diagnostic preview for ${spec.style.name} " +
+                        "(${spec.hydrationPct.toInt()}% hydr, W${spec.targetW}): ",
+                )
                 when {
                     underProofed ->
                         append("Extend cold retard by +12h at 4°C and raise hydration slightly for open cornicione.")
@@ -150,7 +153,10 @@ class CrustDiagnosticService(context: Context) {
                     paleBottom ->
                         append("Preheat baking steel/deck 15 min longer before launch to boost bottom leoparding.")
                     else ->
-                        append("Crumb tension and yeast curve look well balanced; fine-tune +1% hydration for extra crispness.")
+                        append(
+                            "Crumb tension and yeast curve look well balanced; " +
+                                "fine-tune +1% hydration for extra crispness.",
+                        )
                 }
             }
         return CrustDiagnosisResult(

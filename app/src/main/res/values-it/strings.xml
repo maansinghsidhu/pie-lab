@@ -98,7 +98,7 @@
     <string name="ai_heat_balance_label">Calore Platea vs Cielo</string>
     <string name="bake_log_title">Registro Cotture</string>
     <string name="bake_log_add">Registra Cottura</string>
-    <string name="bake_log_empty">Nessuna cottura registrata. Registra la prima per monitorare l'alveolatura.</string>
+    <string name="bake_log_empty">Nessuna cottura registrata. Registra la prima per monitorare l\'alveolatura.</string>
     <string name="bake_analytics_title">Analitiche Pro Cotture</string>
     <string name="bake_analytics_fmt">%1$d cotture · Idra. Media %2$.1f%% · Voto Medio %3$.1f/5</string>
     <string name="pantry_saved_formulas_title">Formule Impasto Salvate</string>

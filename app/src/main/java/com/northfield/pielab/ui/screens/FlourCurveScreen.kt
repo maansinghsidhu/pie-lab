@@ -410,7 +410,8 @@ private fun StyleMatrixCard(
                         Text(
                             text =
                                 "W${row.wRange.first}-${row.wRange.last} · " +
-                                    "${row.hydrationRange.start.roundToInt()}-${row.hydrationRange.endInclusive.roundToInt()}% · " +
+                                    "${row.hydrationRange.start.roundToInt()}-" +
+                                    "${row.hydrationRange.endInclusive.roundToInt()}% · " +
                                     "${row.typicalColdHours}h",
                             style = MaterialTheme.typography.labelSmall,
                         )

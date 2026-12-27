@@ -276,27 +276,47 @@ class CloudSyncService(
         return DoughFormulaEntity(
             id = id,
             name = name,
-            styleName = m["styleName"] as? String ?: "NEAPOLITAN",
-            panShape = m["panShape"] as? String ?: "ROUND",
-            diameterCm = (m["diameterCm"] as? Number)?.toDouble() ?: 30.0,
-            lengthCm = (m["lengthCm"] as? Number)?.toDouble() ?: 35.0,
-            widthCm = (m["widthCm"] as? Number)?.toDouble() ?: 25.0,
-            thicknessFactor = (m["thicknessFactor"] as? Number)?.toDouble() ?: 0.45,
-            ballCount = (m["ballCount"] as? Number)?.toInt() ?: 4,
-            hydrationPct = (m["hydrationPct"] as? Number)?.toDouble() ?: 62.0,
-            saltPct = (m["saltPct"] as? Number)?.toDouble() ?: 2.8,
-            oilPct = (m["oilPct"] as? Number)?.toDouble() ?: 0.0,
-            sugarPct = (m["sugarPct"] as? Number)?.toDouble() ?: 0.0,
-            targetW = (m["targetW"] as? Number)?.toInt() ?: 280,
-            flourAId = m["flourAId"] as? String ?: "caputo_pizzeria",
-            flourBId = m["flourBId"] as? String ?: "caputo_nuvola_super",
-            roomTempC = (m["roomTempC"] as? Number)?.toDouble() ?: 22.0,
-            roomHours = (m["roomHours"] as? Number)?.toInt() ?: 4,
-            coldHours = (m["coldHours"] as? Number)?.toInt() ?: 24,
-            yeastType = m["yeastType"] as? String ?: "IDY",
-            updatedAtEpochMs = (m["updatedAtEpochMs"] as? Number)?.toLong() ?: System.currentTimeMillis(),
+            styleName = m.str("styleName", "NEAPOLITAN"),
+            panShape = m.str("panShape", "ROUND"),
+            diameterCm = m.dbl("diameterCm", 30.0),
+            lengthCm = m.dbl("lengthCm", 35.0),
+            widthCm = m.dbl("widthCm", 25.0),
+            thicknessFactor = m.dbl("thicknessFactor", 0.45),
+            ballCount = m.intVal("ballCount", 4),
+            hydrationPct = m.dbl("hydrationPct", 62.0),
+            saltPct = m.dbl("saltPct", 2.8),
+            oilPct = m.dbl("oilPct", 0.0),
+            sugarPct = m.dbl("sugarPct", 0.0),
+            targetW = m.intVal("targetW", 280),
+            flourAId = m.str("flourAId", "caputo_pizzeria"),
+            flourBId = m.str("flourBId", "caputo_nuvola_super"),
+            roomTempC = m.dbl("roomTempC", 22.0),
+            roomHours = m.intVal("roomHours", 4),
+            coldHours = m.intVal("coldHours", 24),
+            yeastType = m.str("yeastType", "IDY"),
+            updatedAtEpochMs = m.lng("updatedAtEpochMs", System.currentTimeMillis()),
         )
     }
+
+    private fun Map<String, Any>.str(
+        key: String,
+        fallback: String,
+    ): String = this[key] as? String ?: fallback
+
+    private fun Map<String, Any>.dbl(
+        key: String,
+        fallback: Double,
+    ): Double = (this[key] as? Number)?.toDouble() ?: fallback
+
+    private fun Map<String, Any>.intVal(
+        key: String,
+        fallback: Int,
+    ): Int = (this[key] as? Number)?.toInt() ?: fallback
+
+    private fun Map<String, Any>.lng(
+        key: String,
+        fallback: Long,
+    ): Long = (this[key] as? Number)?.toLong() ?: fallback
 
     private fun flourToMap(fl: FlourPantryEntity): Map<String, Any> =
         mapOf(

@@ -148,7 +148,12 @@ object ExportEngine {
         var y = 52f
         canvas.drawText("PieLab Pizzeria Prep Sheet", 40f, y, titlePaint)
         y += 22f
-        canvas.drawText("${spec.name} · ${spec.style.name} · Target W${calc.blendResult.achievedW}", 40f, y, headerPaint)
+        canvas.drawText(
+            "${spec.name} · ${spec.style.name} · Target W${calc.blendResult.achievedW}",
+            40f,
+            y,
+            headerPaint,
+        )
         y += 14f
         canvas.drawLine(40f, y, 555f, y, linePaint)
         y += 24f

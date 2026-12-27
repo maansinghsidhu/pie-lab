@@ -52,9 +52,9 @@
     <string name="bench_action_save">Formülü Kaydet</string>
     <string name="bench_action_share">Metni Paylaş</string>
     <string name="bench_action_csv">CSV Dışa Aktar</string>
-    <string name="bench_action_pdf">Hazırlık PDF'i</string>
+    <string name="bench_action_pdf">Hazırlık PDF\'i</string>
     <string name="bench_formula_saved">Formül kilere kaydedildi</string>
-    <string name="bench_free_limit_msg">Ücretsiz sürüm 5 kayıtlı formül içerir. Sınırsız formül için Pro'ya yükseltin.</string>
+    <string name="bench_free_limit_msg">Ücretsiz sürüm 5 kayıtlı formül içerir. Sınırsız formül için Pro\'ya yükseltin.</string>
     <string name="profile_ultra_thin">Ultra İnce Kıtır</string>
     <string name="profile_neapolitan">Napoli Kornişonu</string>
     <string name="profile_ny_fold">Katlanabilir NY Dilimi</string>
@@ -102,7 +102,7 @@
     <string name="bake_analytics_title">Pro Pişirme Analitiği</string>
     <string name="bake_analytics_fmt">%1$d pişirme · Ort. Hidratasyon %2$.1f%% · Ort. Puan %3$.1f/5</string>
     <string name="pantry_saved_formulas_title">Kayıtlı Hamur Formülleri</string>
-    <string name="pantry_saved_empty">Kayıtlı formül yok. Repertuarınızı oluşturmak için Tezgahtan Formülü Kaydet'e dokunun.</string>
+    <string name="pantry_saved_empty">Kayıtlı formül yok. Repertuarınızı oluşturmak için Tezgahtan Formülü Kaydet\'e dokunun.</string>
     <string name="pantry_load_formula">Yükle</string>
     <string name="pantry_delete_formula">Sil</string>
     <string name="pantry_custom_flours_title">Özel Un Kileri</string>
@@ -121,7 +121,7 @@
     <string name="settings_pro_preview_debug">Pro Önizlemesini Hata Ayıkla (Çevrimdışı Test)</string>
     <string name="settings_privacy_policy">Gizlilik Politikası</string>
     <string name="paywall_title">PieLab Pro Stüdyo</string>
-    <string name="paywall_subtitle">Hassas teşhis, pizzacı hazırlık PDF'leri, sınırsız formül ve bulut senkronizasyonu.</string>
+    <string name="paywall_subtitle">Hassas teşhis, pizzacı hazırlık PDF\'leri, sınırsız formül ve bulut senkronizasyonu.</string>
     <string name="paywall_monthly_title">Aylık</string>
     <string name="paywall_monthly_price">3.99 $ / ay</string>
     <string name="paywall_yearly_title">Yıllık · En İyi Değer</string>

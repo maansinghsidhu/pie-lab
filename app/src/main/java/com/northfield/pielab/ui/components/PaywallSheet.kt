@@ -107,21 +107,27 @@ fun PaywallSheet(
 
             PlanOptionCard(
                 title = stringResource(R.string.paywall_yearly_title),
-                price = billing.productPrices[PieLabProducts.PRO_YEARLY] ?: stringResource(R.string.paywall_yearly_price),
+                price =
+                    billing.productPrices[PieLabProducts.PRO_YEARLY]
+                        ?: stringResource(R.string.paywall_yearly_price),
                 selected = selectedId == PieLabProducts.PRO_YEARLY,
                 tag = "plan_yearly",
                 onClick = { selectedId = PieLabProducts.PRO_YEARLY },
             )
             PlanOptionCard(
                 title = stringResource(R.string.paywall_monthly_title),
-                price = billing.productPrices[PieLabProducts.PRO_MONTHLY] ?: stringResource(R.string.paywall_monthly_price),
+                price =
+                    billing.productPrices[PieLabProducts.PRO_MONTHLY]
+                        ?: stringResource(R.string.paywall_monthly_price),
                 selected = selectedId == PieLabProducts.PRO_MONTHLY,
                 tag = "plan_monthly",
                 onClick = { selectedId = PieLabProducts.PRO_MONTHLY },
             )
             PlanOptionCard(
                 title = stringResource(R.string.paywall_lifetime_title),
-                price = billing.productPrices[PieLabProducts.PRO_LIFETIME] ?: stringResource(R.string.paywall_lifetime_price),
+                price =
+                    billing.productPrices[PieLabProducts.PRO_LIFETIME]
+                        ?: stringResource(R.string.paywall_lifetime_price),
                 selected = selectedId == PieLabProducts.PRO_LIFETIME,
                 tag = "plan_lifetime",
                 onClick = { selectedId = PieLabProducts.PRO_LIFETIME },

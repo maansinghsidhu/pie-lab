@@ -57,20 +57,20 @@ class PieLabInfrastructureTest {
             advanceUntilIdle()
             assertEquals(AppTier.FREE, repo.state.value.tier)
 
-            val pendingPurchase =
-                Purchase(
-                    """{"orderId":"ord-1","packageName":"com.northfield.pielab","productId":"pielab_pro_yearly","purchaseTime":1700000000000,"purchaseState":4,"purchaseToken":"tok-pending","acknowledged":false}""",
-                    "sig",
-                )
+            val pendingJson =
+                "{\"orderId\":\"ord-1\",\"packageName\":\"com.northfield.pielab\"," +
+                    "\"productId\":\"pielab_pro_yearly\",\"purchaseTime\":1700000000000," +
+                    "\"purchaseState\":4,\"purchaseToken\":\"tok-pending\",\"acknowledged\":false}"
+            val pendingPurchase = Purchase(pendingJson, "sig")
             repo.processTestPurchases(listOf(pendingPurchase), isSubs = true)
             assertTrue(repo.state.value.isPendingPurchase)
             assertEquals(AppTier.FREE, repo.state.value.tier)
 
-            val completedPurchase =
-                Purchase(
-                    """{"orderId":"ord-2","packageName":"com.northfield.pielab","productId":"pielab_pro_yearly","purchaseTime":1700000000000,"purchaseState":0,"purchaseToken":"tok-ok","acknowledged":true}""",
-                    "sig",
-                )
+            val completedJson =
+                "{\"orderId\":\"ord-2\",\"packageName\":\"com.northfield.pielab\"," +
+                    "\"productId\":\"pielab_pro_yearly\",\"purchaseTime\":1700000000000," +
+                    "\"purchaseState\":0,\"purchaseToken\":\"tok-ok\",\"acknowledged\":true}"
+            val completedPurchase = Purchase(completedJson, "sig")
             repo.processTestPurchases(listOf(completedPurchase), isSubs = true)
             assertFalse(repo.state.value.isPendingPurchase)
             assertEquals(AppTier.PRO, repo.state.value.tier)

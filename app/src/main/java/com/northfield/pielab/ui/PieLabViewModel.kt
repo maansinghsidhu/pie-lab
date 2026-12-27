@@ -93,16 +93,16 @@ class PieLabViewModel @JvmOverloads constructor(
                 prefsRepo.prefsFlow,
             ) { formulas, customFlours, logs, aiLogs, prefs ->
                 val mergedFlours = FlourBlendSolver.defaultFlours + customFlours.map { it.toFlourItem() }
-                Tuple5(formulas, mergedFlours, logs, aiLogs, prefs)
-            }.collect { (formulas, flours, logs, aiLogs, prefs) ->
+                ObservedPieLabData(formulas, mergedFlours, logs, aiLogs, prefs)
+            }.collect { observed ->
                 _uiState.update { current ->
                     current.copy(
-                        availableFlours = flours,
-                        savedFormulas = formulas,
-                        bakeLogs = logs,
-                        aiHistory = aiLogs,
-                        prefs = prefs,
-                        calculation = PanScaler.calculate(current.spec, flours),
+                        availableFlours = observed.flours,
+                        savedFormulas = observed.formulas,
+                        bakeLogs = observed.logs,
+                        aiHistory = observed.aiLogs,
+                        prefs = observed.prefs,
+                        calculation = PanScaler.calculate(current.spec, observed.flours),
                     )
                 }
             }
@@ -410,12 +410,12 @@ class PieLabViewModel @JvmOverloads constructor(
             }
         }.getOrNull()
 
-    private data class Tuple5<A, B, C, D, E>(
-        val first: A,
-        val second: B,
-        val third: C,
-        val fourth: D,
-        val fifth: E,
+    private data class ObservedPieLabData(
+        val formulas: List<DoughFormulaEntity>,
+        val flours: List<FlourItem>,
+        val logs: List<BakeLogEntity>,
+        val aiLogs: List<AiDiagnosticEntity>,
+        val prefs: PieLabUserPrefs,
     )
 
     companion object {
