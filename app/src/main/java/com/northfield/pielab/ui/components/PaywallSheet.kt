@@ -99,6 +99,7 @@ fun PaywallSheet(
                     text = stringResource(R.string.paywall_active),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.testTag("txt_paywall_pro_active"),
                 )
             } else if (billing.isPendingPurchase) {
                 Text(

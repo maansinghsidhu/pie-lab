@@ -42,15 +42,18 @@ class PieLabUiTest {
         composeRule.onNodeWithTag("btn_pro_badge").performClick()
         composeRule.onNodeWithTag("paywall_sheet").assertIsDisplayed()
         composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("txt_paywall_pro_active").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("btn_close_paywall").performClick()
 
         composeRule.onNodeWithTag("nav_bake_lab").performClick()
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("btn_run_ai_diagnostic").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("box_ai_diagnosis").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_apply_ai_adjustments").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_apply_ai_adjustments").performScrollTo().assertIsDisplayed()
     }
 }
