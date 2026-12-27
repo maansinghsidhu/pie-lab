@@ -75,7 +75,7 @@ class CloudSyncService(
                 it.copy(
                     statusMessage =
                         "Google OAuth web client ID not configured yet; local offline mode active.",
-                ),
+                )
             }
             return
         }
