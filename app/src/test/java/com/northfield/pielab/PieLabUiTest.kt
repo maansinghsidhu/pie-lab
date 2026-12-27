@@ -10,8 +10,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h915dp")
 class PieLabUiTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
@@ -22,7 +24,7 @@ class PieLabUiTest {
         composeRule.onNodeWithTag("pan_geometry_canvas").assertIsDisplayed()
 
         composeRule.onNodeWithTag("chip_style_detroit").performClick()
-        composeRule.onNodeWithTag("txt_total_batch_weight").assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_total_batch_weight").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_flour_curve").performClick()
         composeRule.onNodeWithTag("yeast_curve_canvas").assertIsDisplayed()

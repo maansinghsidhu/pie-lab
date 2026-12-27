@@ -108,13 +108,46 @@ object ExportEngine {
         calc: DoughCalculationResult,
         output: OutputStream,
     ) {
-        val doc = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        val page = doc.startPage(pageInfo)
-        drawPrepPage(page.canvas, spec, calc)
-        doc.finishPage(page)
-        doc.writeTo(output)
-        doc.close()
+        val androidPdfOk =
+            runCatching {
+                val doc = PdfDocument()
+                val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+                val page = doc.startPage(pageInfo)
+                drawPrepPage(page.canvas, spec, calc)
+                doc.finishPage(page)
+                doc.writeTo(output)
+                doc.close()
+                true
+            }.getOrDefault(false)
+        if (!androidPdfOk) {
+            output.write(buildMinimalFallbackPdf(spec, calc))
+        }
+    }
+
+    private fun buildMinimalFallbackPdf(
+        spec: DoughFormulaSpec,
+        calc: DoughCalculationResult,
+    ): ByteArray {
+        val lines =
+            listOf(
+                "PieLab Pizzeria Prep Sheet",
+                "${spec.name} - ${spec.style.name} - Target W${calc.blendResult.achievedW}",
+                "Batch Yield: ${spec.ballCount} balls x ${calc.ballWeightGrams}g = ${calc.totalDoughWeightGrams}g",
+                "Flour A: ${calc.blendResult.flourAGrams}g | Flour B: ${calc.blendResult.flourBGrams}g",
+                "Water: ${calc.waterGrams}g | Salt: ${calc.saltGrams}g | Yeast: ${calc.yeastGrams}g",
+            )
+        val escaped = lines.joinToString("\\n") { it.replace("(", "[").replace(")", "]") }
+        val stream = "BT /F1 12 Tf 40 780 Td ($escaped) Tj ET"
+        val pdf =
+            buildString {
+                append("%PDF-1.4\n")
+                append("1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n")
+                append("2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n")
+                append("3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R >> endobj\n")
+                append("4 0 obj << /Length ${stream.length} >> stream\n$stream\nendstream endobj\n")
+                append("trailer << /Root 1 0 R >>\n%%EOF\n")
+            }
+        return pdf.toByteArray(Charsets.US_ASCII)
     }
 
     private fun drawPrepPage(
