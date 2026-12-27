@@ -27,7 +27,7 @@ class PieLabDomainTest {
         val roundCalc = PanScaler.calculate(roundSpec)
         val expectedArea = PI * 15.0 * 15.0
         assertEquals(expectedArea, roundCalc.panAreaCm2, 0.01)
-        assertEquals((expectedArea * 0.45).toInt(), roundCalc.ballWeightGrams, 1)
+        assertEquals(expectedArea * 0.45, roundCalc.ballWeightGrams.toDouble(), 1.0)
         assertEquals(roundCalc.ballWeightGrams * 4, roundCalc.totalDoughWeightGrams)
 
         val detroitSpec =
