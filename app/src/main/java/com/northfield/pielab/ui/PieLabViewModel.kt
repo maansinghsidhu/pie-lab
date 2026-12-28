@@ -28,16 +28,13 @@ import com.northfield.pielab.domain.FlourItem
 import com.northfield.pielab.domain.PanScaler
 import com.northfield.pielab.domain.PanShape
 import com.northfield.pielab.domain.PizzaStyle
-import com.northfield.pielab.domain.YeastType
 import com.northfield.pielab.widget.FermentCountdownWidget
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 
@@ -66,7 +63,7 @@ data class PieLabUiState(
     val snackbarMessage: String? = null,
 )
 
-class PieLabViewModel @JvmOverloads constructor(
+class PieLabViewModel(
     application: Application,
 ) : AndroidViewModel(application) {
     private val app = application as PieLabApplication

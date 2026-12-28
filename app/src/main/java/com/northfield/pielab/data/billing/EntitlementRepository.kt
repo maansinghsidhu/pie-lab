@@ -98,6 +98,8 @@ class EntitlementRepository(
 
     fun setDebugProPreview(enabled: Boolean) {
         if (!isDebugBuild) return
+        debugPreviewOwned = enabled
+        recomputeTier()
         scope.launch {
             prefsRepo.setProPreviewEnabled(enabled)
         }
