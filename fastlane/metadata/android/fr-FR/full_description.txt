@@ -1,0 +1,8 @@
+PieLab est l'atelier de précision ultime pour les pizzaiolos amateurs et professionnels, conçu pour maîtriser la pâte à pizza parfaite (Napolitaine, Style NY, Detroit et Romaine) avec une rigueur scientifique et hors-ligne.
+
+FONCTIONNALITÉS CLÉS :
+• Canevas interactif de géométrie pour moules ronds et rectangulaires avec calcul du poids des pâtons et profil de croûte.
+• Mélangeur linéaire de double farine par force W et protéines pour une rhéologie parfaite.
+• Courbe exponentielle de fermentation à froid et ambiante avec widget de compte à rebours Glance.
+• Raccourcis d'application pour Napolitaine 24h, Plaque Detroit et NY le même jour.
+• Coach IA optionnel de croûte avec Gemini 2.5 Flash, export PDF de préparation et synchronisation cloud.

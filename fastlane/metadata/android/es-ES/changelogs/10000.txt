@@ -1,0 +1,6 @@
+Lanzamiento comercial inicial de PieLab:
+• Lienzo interactivo de geometría de bandejas y bollos (Redonda + Detroit/Romana Rectangular)
+• Mezclador lineal de doble harina con fuerza W y preajustes multiestilo
+• Curva exponencial de levadura en frío y ambiente + widget de cuenta regresiva Glance
+• Accesos directos para Napolitana 24h, Bandeja Detroit y NY Mismo Día
+• Entrenador IA opcional, exportación PDF y Sinc Cloud

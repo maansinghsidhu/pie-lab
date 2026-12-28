@@ -1,0 +1,8 @@
+PieLab es el banco de trabajo definitivo para pizzaiolos profesionales y caseros, diseñado para dominar la masa de pizza perfecta (Napolitana, Estilo NY, Detroit y Romana) con precisión científica y sin conexión.
+
+CARACTERÍSTICAS PRINCIPALES:
+• Lienzo interactivo de geometría para bandejas redondas y rectangulares con cálculo de peso de bollos y perfil de costra.
+• Mezclador lineal de doble harina con fuerza W y proteínas para obtener la reología perfecta.
+• Curva exponencial de descomposición de levadura en frío y temperatura ambiente con widget de cuenta regresiva en Glance.
+• Accesos directos de la app para Napolitana 24h, Bandeja Detroit y NY del mismo día.
+• Entrenador IA opcional de costras con Gemini 2.5 Flash, exportación de PDF de preparación de pizzería y sincronización en la nube.

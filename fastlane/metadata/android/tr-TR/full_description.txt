@@ -1,0 +1,8 @@
+PieLab, ev ve profesyonel pizzacılar için mükemmel pizza hamurunda (Napoli, NY Stili, Detroit ve Roma) ustalaşmak üzere bilimsel hassasiyet ve çevrimdışı öncelikle tasarlanmış nihai hassasiyet çalışma tezgahıdır.
+
+TEMEL ÖZELLİKLER:
+• Yuvarlak ve dikdörtgen tepsi geometrisi, beze ağırlığı hesabı ve kabuk profili için interaktif tuval.
+• Mükemmel reoloji için W gücü ve protein bazlı doğrusal çift un harmanlayıcı.
+• Glance geri sayım widget'ı ile üstel soğuk ve oda sıcaklığı maya bozunum eğrisi.
+• Napoli 24s, Detroit Tepsi ve Aynı Gün NY için Uygulama Kısayolları.
+• Gemini 2.5 Flash destekli isteğe bağlı AI Kabuk Koçu, pizzacı hazırlık PDF dışa aktarımı ve bulut senkronizasyonu.

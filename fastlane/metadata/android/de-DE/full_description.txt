@@ -1,0 +1,8 @@
+PieLab ist die ultimative Präzisions-Werkbank für leidenschaftliche Pizzabäcker, entwickelt um perfekten Pizzateig (Neapolitanisch, NY Style, Detroit und Römisch) mit wissenschaftlicher Präzision und vollständig offline zu meistern.
+
+HAUPTMERKMALE:
+• Interaktive Geometrie-Leinwand für runde und rechteckige Bleche mit Teigling-Gewichtsberechnung und Krustenprofil.
+• Linearer Doppel-Mehlmischer nach W-Stärke und Protein für die perfekte Teigreheologie.
+• Exponentielle Kalt- und Raumtemperatur-Hefekurve mit Glance Countdown-Widget.
+• App-Verknüpfungen für Neapolitanisch 24h, Detroit Blech und Same-Day NY.
+• Optionaler KI-Krusten-Coach mit Gemini 2.5 Flash, Pizzeria-Prep-PDF-Export und Cloud-Sync.

@@ -1,0 +1,18 @@
+Craft restaurant-grade pizza dough with precision geometry, flour W-strength science, and temperature-compensated fermentation curves — 100% offline and completely ad-free.
+
+PieLab replaces guesswork with an interactive Spatial Pan & Deck Visual Scaler built specifically for Neapolitan, New York, Detroit, and Roman pizzaiolos.
+
+KEY FREE FEATURES (100% OFFLINE, NO SIGN-UP, NO ADS)
+• Interactive Pan & Dough-Ball Geometry Canvas: Drag round pan diameters (πr² × thickness) or rectangular Detroit/Roman pans (L × W × thickness) to see live ball weight, total batch weight, and crust rim profile.
+• W-Strength Dual-Flour Linear Blender: Pair Tipo 00, Manitoba, high-gluten bread flour, all-purpose, or semola to hit exact target W-strength (W200–W380), protein %, and hydration ceilings.
+• Exponential Cold & Room-Temp Yeast Curve: Compensates Instant Dry Yeast (IDY), Active Dry Yeast (ADY), Fresh cake yeast, Biga, and Poolish across ambient bulk hours (16–30°C) and 4°C refrigerator retard (0–96h).
+• Native Android Superpowers: Instant App Shortcuts (Neapolitan 24h, Detroit Pan, Same-Day NY) and a Jetpack Glance Home Screen active cold-ferment countdown widget.
+• One-Tap Share & CSV Export: Copy formatted baker's percentage summaries or export hourly bake schedules to CSV.
+
+PIELAB PRO STUDIO
+• AI Crust & Crumb Photo Coach: Pick a crust or crumb photo to diagnose fermentation state (under/over-proofed), oven deck vs dome balance, and apply hydration/ferment adjustments in one tap.
+• Branded Pizzeria Prep-Sheet PDF Export: Generate clean single-page batch & hourly timetable sheets.
+• Multi-Device Cloud Sync: Optional Google Sign-In sync for saved dough formulas, custom flours, and bake logs.
+• Unlimited Saved Formulas, Multi-Style W/Hydration Matrix & Bake Outcome Analytics.
+
+Zero ads, zero trackers, zero mandatory account wall.

@@ -1,0 +1,6 @@
+Lançamento comercial inicial do PieLab:
+• Tela interativa de geometria de assadeiras e bolas (Redonda + Detroit/Romana Retangular)
+• Misturador linear de farinha dupla W e predefinições multi-estilo
+• Curva exponencial de fermento a frio/ambiente + widget de contagem regressiva Glance
+• Atalhos para Napolitana 24h, Assadeira Detroit e NY Mesmo Dia
+• Treinador IA opcional, exportação PDF e Sync Cloud

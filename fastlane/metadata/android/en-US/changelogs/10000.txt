@@ -1,0 +1,6 @@
+Initial commercial release of PieLab:
+• Interactive Pan & Dough-Ball Geometry Canvas (Round + Detroit/Roman Rectangular)
+• W-Strength Dual-Flour Linear Blender & Multi-Style Presets
+• Exponential Cold/Room-Temp Yeast Decay Curve + Glance Countdown Widget
+• App Shortcuts for Neapolitan 24h, Detroit Pan, and Same-Day NY
+• Optional Pro AI Crust Coach, Branded Prep PDF Export & Cloud Sync

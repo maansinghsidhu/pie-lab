@@ -1,0 +1,6 @@
+Erste kommerzielle Version von PieLab:
+• Interaktive Blech- & Teigling-Geometrie-Leinwand (Rund + Detroit/Römisch Rechteckig)
+• Linearer Doppel-Mehlmischer nach W-Stärke & Stil-Voreinstellungen
+• Exponentielle Kalt-/Raumtemperatur-Hefekurve + Glance Countdown-Widget
+• App-Verknüpfungen für Neapolitanisch 24h, Detroit Blech & NY Gleicher Tag
+• Optionaler KI-Coach, PDF-Export & Cloud-Sync

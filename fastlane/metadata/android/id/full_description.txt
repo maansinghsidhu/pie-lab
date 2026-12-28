@@ -1,0 +1,18 @@
+Buat adonan pizza kelas restoran dengan geometri presisi, ilmu W-strength tepung, dan kurva fermentasi kompensasi suhu — 100% offline dan sepenuhnya bebas iklan.
+
+PieLab adalah Spatial Pan & Deck Visual Scaler interaktif yang dibuat khusus untuk pembuat pizza Neapolitan, New York, Detroit, dan Romawi.
+
+FITUR GRATIS UTAMA (100% OFFLINE, TANPA PENDAFTARAN, TANPA IKLAN)
+• Kanvas Geometri Loyang & Bola Adonan Interaktif: Seret diameter loyang bundar (πr² × ketebalan) atau dimensi persegi Detroit/Romawi (P × L × ketebalan) dengan profil penampang kerak langsung dan tabel berat bola adonan.
+• Blender Linear Dual-Tepung W-Strength: Campurkan nilai W dari dua jenis tepung (mis. W260 dan W350) untuk mencapai W-strength target, menghitung penyerapan air dan rasio pencampuran secara otomatis.
+• Kurva Fermentasi Kompensasi Suhu: Hitung kebutuhan ragi instan, ragi segar, atau sourdough secara tepat pada suhu ruangan dan fermentasi dingin (0°C hingga 30°C).
+• Timer Dapur & Widget Profesional: Widget hitung mundur fermentasi Glance & App Shortcuts (Neapolitan 24h, loyang Detroit, NY hari yang sama).
+• Berbagai Preset Gaya: Tradisional Neapolitan, NY crispy, Detroit square, Pinsa Romawi, campuran gandum utuh.
+• Output Fleksibel: Ekspor formula CSV, analisis hidrasi, penyimpanan 100% lokal (Room / DataStore).
+
+PENINGKATAN PRO (FITUR PREMIUM)
+• AI Crust Coach: Panduan pemecahan masalah untuk gelembung adonan, over-fermentation, dan saran ahli.
+• Ekspor PDF Lembar Persiapan Ber-branding: Lembar PDF kustom yang indah untuk catatan pizza rumahan atau penjualan.
+• Sinkronisasi & Cadangan Cloud (Versi Play): Sinkronkan data formula di beberapa perangkat.
+
+Privasi Utama: Tanpa pembuatan akun. Data Anda disimpan sepenuhnya secara lokal di perangkat Anda.

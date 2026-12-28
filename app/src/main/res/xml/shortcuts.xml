@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_neapolitan_24h"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_neapolitan_short"
+        android:shortcutLongLabel="@string/shortcut_neapolitan_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.pielab"
+            android:targetClass="com.northfield.pielab.MainActivity">
+            <extra
+                android:name="extra_preset"
+                android:value="NEAPOLITAN_24H" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_detroit_pan"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_detroit_short"
+        android:shortcutLongLabel="@string/shortcut_detroit_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.pielab"
+            android:targetClass="com.northfield.pielab.MainActivity">
+            <extra
+                android:name="extra_preset"
+                android:value="DETROIT_PAN" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_sameday_ny"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ny_short"
+        android:shortcutLongLabel="@string/shortcut_ny_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.pielab"
+            android:targetClass="com.northfield.pielab.MainActivity">
+            <extra
+                android:name="extra_preset"
+                android:value="NY_SAMEDAY" />
+        </intent>
+    </shortcut>
+</shortcuts>
