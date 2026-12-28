@@ -15,7 +15,6 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
 import com.northfield.pielab.BuildConfig
-import com.northfield.pielab.data.local.AiDiagnosticEntity
 import com.northfield.pielab.data.local.BakeLogEntity
 import com.northfield.pielab.data.local.DoughFormulaEntity
 import com.northfield.pielab.data.local.FlourPantryEntity
