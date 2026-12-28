@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,6 +70,7 @@ fun PaywallSheet(
                 Modifier
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
+                    .navigationBarsPadding()
                     .padding(horizontal = 20.dp, vertical = 12.dp)
                     .semantics { testTagsAsResourceId = true }
                     .testTag("paywall_sheet"),
@@ -98,6 +100,28 @@ fun PaywallSheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+
+            if (BuildConfig.DEBUG) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_pro_preview_debug),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .padding(end = 8.dp),
+                    )
+                    Switch(
+                        checked = billing.debugProPreview,
+                        onCheckedChange = onToggleDebugPreview,
+                        modifier = Modifier.testTag("switch_debug_pro_preview"),
+                    )
+                }
+            }
 
             if (billing.tier == AppTier.PRO) {
                 Text(
@@ -178,24 +202,6 @@ fun PaywallSheet(
                             .testTag("btn_subscribe_pro"),
                 ) {
                     Text(stringResource(R.string.paywall_subscribe))
-                }
-            }
-
-            if (BuildConfig.DEBUG) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_pro_preview_debug),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Switch(
-                        checked = billing.debugProPreview,
-                        onCheckedChange = onToggleDebugPreview,
-                        modifier = Modifier.testTag("switch_debug_pro_preview"),
-                    )
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))

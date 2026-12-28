@@ -41,7 +41,7 @@ class PieLabUiTest {
     fun debugProPreviewUnlocksAiDiagnosticFlow() {
         composeRule.onNodeWithTag("btn_pro_badge").performClick()
         composeRule.onNodeWithTag("paywall_sheet").assertIsDisplayed()
-        composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("switch_debug_pro_preview").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("txt_paywall_pro_active").fetchSemanticsNodes().isNotEmpty()
         }
