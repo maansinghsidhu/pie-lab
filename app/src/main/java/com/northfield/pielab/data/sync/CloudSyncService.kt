@@ -8,7 +8,9 @@ import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
 import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
@@ -108,7 +110,9 @@ class CloudSyncService(
             _state.update { it.copy(statusMessage = "No Google account available on device.") }
         } catch (err: GetCredentialException) {
             _state.update { it.copy(statusMessage = err.localizedMessage ?: "Sign-in cancelled.") }
-        } catch (err: Exception) {
+        } catch (err: GoogleIdTokenParsingException) {
+            _state.update { it.copy(statusMessage = err.localizedMessage ?: "Invalid Google ID token.") }
+        } catch (err: FirebaseException) {
             _state.update { it.copy(statusMessage = err.localizedMessage ?: "Sign-in failed.") }
         }
     }
