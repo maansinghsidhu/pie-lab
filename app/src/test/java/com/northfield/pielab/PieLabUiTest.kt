@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
@@ -39,13 +40,12 @@ class PieLabUiTest {
 
     @Test
     fun debugProPreviewUnlocksAiDiagnosticFlow() {
-        composeRule.onNodeWithTag("btn_pro_badge").performClick()
-        composeRule.onNodeWithTag("paywall_sheet").assertIsDisplayed()
-        composeRule.onNodeWithTag("switch_debug_pro_preview").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("nav_pantry_sync").performClick()
+        composeRule.onNodeWithTag("switch_settings_pro_preview").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("txt_paywall_pro_active").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("btn_pro_badge").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_close_paywall").performClick()
+        composeRule.onNodeWithText("PRO").assertIsDisplayed()
 
         composeRule.onNodeWithTag("nav_bake_lab").performClick()
         composeRule.waitForIdle()
@@ -55,5 +55,9 @@ class PieLabUiTest {
             composeRule.onAllNodesWithTag("box_ai_diagnosis").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_apply_ai_adjustments").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("btn_pro_badge").performClick()
+        composeRule.onNodeWithTag("paywall_sheet").assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_paywall_pro_active").assertIsDisplayed()
     }
 }
