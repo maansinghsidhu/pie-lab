@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name" translatable="false">PieLab</string>
     <string name="app_tagline">Hassas Pizza Hamuru Çalışma Tezgahı</string>
     <string name="shortcut_neapolitan_short">Napoli 24s</string>
     <string name="shortcut_neapolitan_long">Napoli 24 Saat Soğuk Fermentasyon Yükle</string>

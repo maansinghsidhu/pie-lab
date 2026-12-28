@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PieLab</string>
     <string name="app_tagline">Workbench Adonan Pizza Presisi</string>
     <string name="shortcut_neapolitan_short">Neapolitan 24h</string>
     <string name="shortcut_neapolitan_long">Muat Neapolitan Fermentasi Dingin 24h</string>
@@ -48,7 +47,7 @@
     <string name="bench_ingredient_oil">Minyak Zaitun</string>
     <string name="bench_ingredient_sugar">Gula / Malt</string>
     <string name="bench_ingredient_yeast">Ragi</string>
-    <string name="bench_preferment_split_fmt">Bagian Biga / Poolish: %1$d%%</string>
+    <string name="bench_preferment_split_fmt">Pre-ferment (%1$s): %2$d g tepung + %3$d g air</string>
     <string name="bench_action_save">Simpan</string>
     <string name="bench_action_share">Bagikan</string>
     <string name="bench_action_csv">Ekspor CSV</string>
@@ -61,11 +60,11 @@
     <string name="profile_teglia">Teglia Romawi (Hidrasi 75%)</string>
     <string name="profile_detroit_pan">Loyang Persegi Detroit (Hidrasi 85%)</string>
     <string name="flour_blender_title">Blender Linear Dual-Tepung W-Strength</string>
-    <string name="flour_a_label">Tepung A (Nilai W: %1$d)</string>
-    <string name="flour_b_label">Tepung B (Nilai W: %1$d)</string>
+    <string name="flour_a_label">Base Flour A</string>
+    <string name="flour_b_label">Blend Flour B</string>
     <string name="flour_target_w_fmt">Target Nilai W: W%1$d</string>
-    <string name="flour_blend_result_fmt">Rasio Campuran A: %1$d%% | B: %2$d%%</string>
-    <string name="flour_achieved_metrics_fmt">Nilai W Campuran: W%1$d | Protein: %2$.1f%%</string>
+    <string name="flour_blend_result_fmt">%1$d%% %2$s (%3$d g) + %4$d%% %5$s (%6$d g)</string>
+    <string name="flour_achieved_metrics_fmt">Achieved W%1$d · %2$.1f%% Protein · Max %3$.0f%% Hydr.</string>
     <string name="flour_clamped_warning">Nilai W disesuaikan karena berada di luar batas</string>
     <string name="yeast_curve_title">Kurva Ragi Kompensasi Suhu Eksponensial</string>
     <string name="yeast_type_label">Jenis Ragi</string>
@@ -74,10 +73,10 @@
     <string name="yeast_fresh">Ragi Segar</string>
     <string name="yeast_biga">Biga (Pre-ferment)</string>
     <string name="yeast_poolish">Poolish (Cair)</string>
-    <string name="yeast_room_temp_fmt">Suhu Ruangan: %1$d°C</string>
-    <string name="yeast_room_hours_fmt">Fermentasi Ruangan: %1$d jam (%2$d°C)</string>
+    <string name="yeast_room_temp_fmt">Room Temp: %1$.0f°C</string>
+    <string name="yeast_room_hours_fmt">Room Bulk: %1$dh</string>
     <string name="yeast_cold_hours_fmt">Fermentasi Dingin: %1$d jam (2-4°C)</string>
-    <string name="yeast_dose_result_fmt">Jumlah Ragi Disarankan: %1$.2f g</string>
+    <string name="yeast_dose_result_fmt">Yeast Dose: %1$.2f g (%2$.3f%%)</string>
     <string name="yeast_start_timer">Mulai Timer Fermentasi</string>
     <string name="yeast_timer_started">Timer telah dimulai di latar belakang</string>
     <string name="yeast_schedule_title">Jadwal &amp; Linimasa Fermentasi</string>
@@ -100,7 +99,7 @@
     <string name="bake_log_add">Tambah Catatan Panggang</string>
     <string name="bake_log_empty">Tidak ada catatan pemanggangan</string>
     <string name="bake_analytics_title">Analisis Pemanggangan &amp; Fermentasi</string>
-    <string name="bake_analytics_fmt">Skor Panggang: %1$d%% | Hidrasi: %2$.1f%%</string>
+    <string name="bake_analytics_fmt">%1$d pemanggangan · Rata-rata Hidrasi %2$.1f%% · Rata-rata Skor %3$.1f/5</string>
     <string name="pantry_saved_formulas_title">Resep &amp; Formula Tersimpan</string>
     <string name="pantry_saved_empty">Tidak ada formula yang disimpan</string>
     <string name="pantry_load_formula">Muat Formula</string>

@@ -2,7 +2,10 @@ package com.northfield.pielab.data.sync
 
 import android.content.Context
 import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.NoCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
@@ -79,7 +82,7 @@ class CloudSyncService(
             }
             return
         }
-        runCatching {
+        try {
             val credentialManager = CredentialManager.create(activityContext)
             val googleIdOption =
                 GetGoogleIdOption.Builder()
@@ -91,14 +94,22 @@ class CloudSyncService(
                     .addCredentialOption(googleIdOption)
                     .build()
             val response = credentialManager.getCredential(activityContext, request)
-            val googleCred = GoogleIdTokenCredential.createFrom(response.credential.data)
-            val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            tenantAuth().signInWithCredential(firebaseCred).await()
-        }.onSuccess {
-            refreshAuthState()
-            _state.update { it.copy(statusMessage = "Signed in to PieLab Cloud.") }
-        }.onFailure { err ->
+            val cred = response.credential
+            if (cred is CustomCredential &&
+                cred.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+            ) {
+                val googleCred = GoogleIdTokenCredential.createFrom(cred.data)
+                val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
+                tenantAuth().signInWithCredential(firebaseCred).await()
+                refreshAuthState()
+                _state.update { it.copy(statusMessage = "Signed in to PieLab Cloud.") }
+            }
+        } catch (_: NoCredentialException) {
+            _state.update { it.copy(statusMessage = "No Google account available on device.") }
+        } catch (err: GetCredentialException) {
             _state.update { it.copy(statusMessage = err.localizedMessage ?: "Sign-in cancelled.") }
+        } catch (err: Exception) {
+            _state.update { it.copy(statusMessage = err.localizedMessage ?: "Sign-in failed.") }
         }
     }
 

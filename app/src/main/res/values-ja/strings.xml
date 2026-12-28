@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PieLab</string>
     <string name="app_tagline">精密ピザ生地ワークベンチ</string>
     <string name="shortcut_neapolitan_short">ナポリ風 24h</string>
     <string name="shortcut_neapolitan_long">ナポリ風24時間冷蔵発酵を読み込む</string>
@@ -48,7 +47,7 @@
     <string name="bench_ingredient_oil">オリーブオイル</string>
     <string name="bench_ingredient_sugar">砂糖 / モルト</string>
     <string name="bench_ingredient_yeast">イースト</string>
-    <string name="bench_preferment_split_fmt">中種 / プールッシュ分量: %1$d%%</string>
+    <string name="bench_preferment_split_fmt">中種 (%1$s): 小麦粉 %2$d g + 水 %3$d g</string>
     <string name="bench_action_save">保存</string>
     <string name="bench_action_share">共有</string>
     <string name="bench_action_csv">CSV出力</string>
@@ -58,14 +57,14 @@
     <string name="profile_ultra_thin">極薄ローマ式ピンサ (70% 加水)</string>
     <string name="profile_neapolitan">ナポリ伝統 24h 冷蔵 (62% 加水)</string>
     <string name="profile_ny_fold">ニューヨーク スライス (65% 加水)</string>
-    <string name="profile_teglia">ローマ風テッリア (75% 加水)</string>
+    <string name="profile_teglia">ローマ式テッリア (75% 加水)</string>
     <string name="profile_detroit_pan">デトロイト角型パン (85% 加水)</string>
     <string name="flour_blender_title">W値デュアル小麦粉リニアブレンダー</string>
-    <string name="flour_a_label">小麦粉 A (W値: %1$d)</string>
-    <string name="flour_b_label">小麦粉 B (W値: %1$d)</string>
+    <string name="flour_a_label">ベース小麦粉 A</string>
+    <string name="flour_b_label">ブレンド小麦粉 B</string>
     <string name="flour_target_w_fmt">目標W値: W%1$d</string>
-    <string name="flour_blend_result_fmt">配合比率 A: %1$d%% | B: %2$d%%</string>
-    <string name="flour_achieved_metrics_fmt">混合W値: W%1$d | タンパク質: %2$.1f%%</string>
+    <string name="flour_blend_result_fmt">%1$d%% %2$s (%3$d g) + %4$d%% %5$s (%6$d g)</string>
+    <string name="flour_achieved_metrics_fmt">達成 W%1$d · %2$.1f%% タンパク質 · 最大水合 %3$.0f%%</string>
     <string name="flour_clamped_warning">W値が許容範囲外にクランプされました</string>
     <string name="yeast_curve_title">指数関数的温度補正イースト曲線</string>
     <string name="yeast_type_label">イースト種類</string>
@@ -74,10 +73,10 @@
     <string name="yeast_fresh">生イースト (酵母)</string>
     <string name="yeast_biga">ビガ (中種法)</string>
     <string name="yeast_poolish">プールッシュ (液種)</string>
-    <string name="yeast_room_temp_fmt">室温: %1$d°C</string>
-    <string name="yeast_room_hours_fmt">室温発酵: %1$d時間 (%2$d°C)</string>
+    <string name="yeast_room_temp_fmt">室温: %1$.0f°C</string>
+    <string name="yeast_room_hours_fmt">室温バルク: %1$dh</string>
     <string name="yeast_cold_hours_fmt">冷蔵発酵: %1$d時間 (2-4°C)</string>
-    <string name="yeast_dose_result_fmt">推奨イースト量: %1$.2f g</string>
+    <string name="yeast_dose_result_fmt">推奨イースト量: %1$.2f g (%2$.3f%%)</string>
     <string name="yeast_start_timer">発酵タイマーを開始</string>
     <string name="yeast_timer_started">タイマーがバックグラウンドで開始されました</string>
     <string name="yeast_schedule_title">発酵スケジュール＆タイムライン</string>
@@ -100,7 +99,7 @@
     <string name="bake_log_add">焼成記録を追加</string>
     <string name="bake_log_empty">記録された焼成ノートはありません</string>
     <string name="bake_analytics_title">焼成＆発酵アナリティクス</string>
-    <string name="bake_analytics_fmt">焼成スコア: %1$d%% | 加水率: %2$.1f%%</string>
+    <string name="bake_analytics_fmt">%1$d回焼成 · 平均加水率 %2$.1f%% · 平均スコア %3$.1f/5</string>
     <string name="pantry_saved_formulas_title">保存済みレシピ＆配合</string>
     <string name="pantry_saved_empty">保存された配合はありません</string>
     <string name="pantry_load_formula">配合を読み込む</string>

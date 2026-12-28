@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PieLab</string>
     <string name="app_tagline">सटीक पिज्जा आटा वर्कबेंच</string>
     <string name="shortcut_neapolitan_short">नेपोलिटन 24h</string>
     <string name="shortcut_neapolitan_long">नेपोलिटन 24 घंटे कोल्ड फर्मेंट लोड करें</string>
@@ -10,7 +9,7 @@
     <string name="shortcut_ny_long">सेम-डे क्विक NY ब्लेंड लोड करें</string>
     <string name="widget_title">PieLab किण्वन टाइमर</string>
     <string name="widget_description">सक्रिय पिज्जा डो किण्वन शेष समय ट्रैक करें</string>
-    <string name="widget_no_active">कोई सक्रिय फर्मेंटेशन 타이머 नहीं</string>
+    <string name="widget_no_active">कोई सक्रिय किण्वन टाइमर नहीं</string>
     <string name="widget_ready_now">डो किण्वन पूरा हो गया है!</string>
     <string name="widget_remaining_fmt">शेष: %1$d घंटे %2$d मिनट</string>
     <string name="widget_tap_open">PieLab खोलने के लिए टैप करें</string>
@@ -48,7 +47,7 @@
     <string name="bench_ingredient_oil">जैतून का तेल</string>
     <string name="bench_ingredient_sugar">चीनी / मोल्ट</string>
     <string name="bench_ingredient_yeast">यीस्ट</string>
-    <string name="bench_preferment_split_fmt">प्रिफरमेंट / पोलिश हिस्सा: %1$d%%</string>
+    <string name="bench_preferment_split_fmt">प्रिफरमेंट (%1$s): %2$d g आटा + %3$d g पानी</string>
     <string name="bench_action_save">सहेजें</string>
     <string name="bench_action_share">साझा करें</string>
     <string name="bench_action_csv">CSV एक्सपोर्ट</string>
@@ -61,11 +60,11 @@
     <string name="profile_teglia">रोमन टेग्लिया (75% हाइड्रेशन)</string>
     <string name="profile_detroit_pan">डेट्रायट स्क्वायर पैन (85% हाइड्रेशन)</string>
     <string name="flour_blender_title">W-स्ट्रेंथ डुअल-फ्लौर लीनियर ब्लेंडर</string>
-    <string name="flour_a_label">आटा A (W-मान: %1$d)</string>
-    <string name="flour_b_label">आटा B (W-मान: %1$d)</string>
+    <string name="flour_a_label">बेस आटा A</string>
+    <string name="flour_b_label">ब्लेंड आटा B</string>
     <string name="flour_target_w_fmt">लक्ष्य W-मान: W%1$d</string>
-    <string name="flour_blend_result_fmt">मिश्रण अनुपात A: %1$d%% | B: %2$d%%</string>
-    <string name="flour_achieved_metrics_fmt">मिश्रित W-मान: W%1$d | प्रोटीन: %2$.1f%%</string>
+    <string name="flour_blend_result_fmt">%1$d%% %2$s (%3$d g) + %4$d%% %5$s (%6$d g)</string>
+    <string name="flour_achieved_metrics_fmt">प्राप्त W%1$d · %2$.1f%% प्रोटीन · अधिकतम %3$.0f%% हाइड्रेशन</string>
     <string name="flour_clamped_warning">W-मान सीमा से बाहर होने के कारण समायोजित किया गया</string>
     <string name="yeast_curve_title">एक्सपोनेंशियल तापमान-क्षैतिज यीस्ट वक्र</string>
     <string name="yeast_type_label">यीस्ट प्रकार</string>
@@ -74,10 +73,10 @@
     <string name="yeast_fresh">फ्रेश यीस्ट</string>
     <string name="yeast_biga">बिगा (प्रिफरमेंट)</string>
     <string name="yeast_poolish">पोलिश (लिक्विड प्रिफरमेंट)</string>
-    <string name="yeast_room_temp_fmt">कमरे का तापमान: %1$d°C</string>
-    <string name="yeast_room_hours_fmt">रूम टेम्प फर्मेंट: %1$d घंटे (%2$d°C)</string>
+    <string name="yeast_room_temp_fmt">रूम टेम्प: %1$.0f°C</string>
+    <string name="yeast_room_hours_fmt">रूम बल्क: %1$dh</string>
     <string name="yeast_cold_hours_fmt">कोल्ड फर्मेंट: %1$d घंटे (2-4°C)</string>
-    <string name="yeast_dose_result_fmt">अनुशंसित यीस्ट मात्रा: %1$.2f g</string>
+    <string name="yeast_dose_result_fmt">यीस्ट खुराक: %1$.2f g (%2$.3f%%)</string>
     <string name="yeast_start_timer">फर्मेंटेशन टाइमर शुरू करें</string>
     <string name="yeast_timer_started">टाइमर पृष्ठभूमि में शुरू हो गया है</string>
     <string name="yeast_schedule_title">किण्वन अनुसूची और समयरेखा</string>
@@ -100,7 +99,7 @@
     <string name="bake_log_add">बेक लॉग जोड़ें</string>
     <string name="bake_log_empty">कोई सहेजा गया बेकिंग नोट नहीं</string>
     <string name="bake_analytics_title">बेकिंग और किण्वन विश्लेषण</string>
-    <string name="bake_analytics_fmt">बेक स्कोर: %1$d%% | हाइड्रेशन: %2$.1f%%</string>
+    <string name="bake_analytics_fmt">%1$d बेक · औसत हाइड्रेशन %2$.1f%% · औसत स्कोर %3$.1f/5</string>
     <string name="pantry_saved_formulas_title">सहेजे गए रेसिपी और फॉर्मूले</string>
     <string name="pantry_saved_empty">कोई सहेजा गया फॉर्मूला नहीं</string>
     <string name="pantry_load_formula">फॉर्मूला लोड करें</string>

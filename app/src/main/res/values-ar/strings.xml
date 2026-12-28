@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">PieLab</string>
     <string name="app_tagline">منصة عمل دقيقة لعجينة البيتزا</string>
     <string name="shortcut_neapolitan_short">نابولي 24 ساعة</string>
     <string name="shortcut_neapolitan_long">تحميل تخمير نابولي البارد لمدة 24 ساعة</string>
@@ -48,7 +47,7 @@
     <string name="bench_ingredient_oil">زيت الزيتون</string>
     <string name="bench_ingredient_sugar">السكر / الشعير</string>
     <string name="bench_ingredient_yeast">الخميرة</string>
-    <string name="bench_preferment_split_fmt">حصة بيجا / بوليش: %1$d%%</string>
+    <string name="bench_preferment_split_fmt">التخمير الأولي (%1$s): %2$d جم دقيق + %3$d جم ماء</string>
     <string name="bench_action_save">حفظ</string>
     <string name="bench_action_share">مشاركة</string>
     <string name="bench_action_csv">تصدير CSV</string>
@@ -61,11 +60,11 @@
     <string name="profile_teglia">تيليا روماني (ترطيب 75%)</string>
     <string name="profile_detroit_pan">صينية ديترويت المربعة (ترطيب 85%)</string>
     <string name="flour_blender_title">خلاط دقيق مزدوج W-strength الخطي</string>
-    <string name="flour_a_label">دقيق أ (قوة W: %1$d)</string>
-    <string name="flour_b_label">دقيق ب (قوة W: %1$d)</string>
+    <string name="flour_a_label">Base Flour A</string>
+    <string name="flour_b_label">Blend Flour B</string>
     <string name="flour_target_w_fmt">قوة W المستهدفة: W%1$d</string>
-    <string name="flour_blend_result_fmt">نسبة المزج أ: %1$d%% | ب: %2$d%%</string>
-    <string name="flour_achieved_metrics_fmt">قوة W المخلوطة: W%1$d | البروتين: %2$.1f%%</string>
+    <string name="flour_blend_result_fmt">%1$d%% %2$s (%3$d g) + %4$d%% %5$s (%6$d g)</string>
+    <string name="flour_achieved_metrics_fmt">Achieved W%1$d · %2$.1f%% Protein · Max %3$.0f%% Hydr.</string>
     <string name="flour_clamped_warning">تم تعديل قوة W لأنها خارج الحدود المسموح بها</string>
     <string name="yeast_curve_title">منحنى الخميرة الأسي المعوض لدرجة الحرارة</string>
     <string name="yeast_type_label">نوع الخميرة</string>
@@ -74,10 +73,10 @@
     <string name="yeast_fresh">خميرة طازجة</string>
     <string name="yeast_biga">بيجا (عجين أولي)</string>
     <string name="yeast_poolish">بولish (عجين سائل أولي)</string>
-    <string name="yeast_room_temp_fmt">حرارة الغرفة: %1$d°C</string>
-    <string name="yeast_room_hours_fmt">تخمير بحرارة الغرفة: %1$d ساعة (%2$d°C)</string>
+    <string name="yeast_room_temp_fmt">Room Temp: %1$.0f°C</string>
+    <string name="yeast_room_hours_fmt">Room Bulk: %1$dh</string>
     <string name="yeast_cold_hours_fmt">تخمير بارد: %1$d ساعة (2-4°C)</string>
-    <string name="yeast_dose_result_fmt">كمية الخميرة الموصى بها: %1$.2f g</string>
+    <string name="yeast_dose_result_fmt">Yeast Dose: %1$.2f g (%2$.3f%%)</string>
     <string name="yeast_start_timer">بدء مؤقت التخمير</string>
     <string name="yeast_timer_started">بدأ المؤقت في الخلفية</string>
     <string name="yeast_schedule_title">جدول التخمير والخط الزمني</string>
@@ -100,7 +99,7 @@
     <string name="bake_log_add">إضافة سجل خبز</string>
     <string name="bake_log_empty">لا توجد ملاحظات خبز مسجلة</string>
     <string name="bake_analytics_title">تحليلات الخبز والتخمير</string>
-    <string name="bake_analytics_fmt">نقاط الخبز: %1$d%% | نسبة الترطيب: %2$.1f%%</string>
+    <string name="bake_analytics_fmt">%1$d عمليات خبز · متوسط الترطيب %2$.1f%% · متوسط النقاط %3$.1f/5</string>
     <string name="pantry_saved_formulas_title">الوصفات والصيغ المحفوظة</string>
     <string name="pantry_saved_empty">لا توجد وصفات محفوظة</string>
     <string name="pantry_load_formula">تحميل الوصفة</string>

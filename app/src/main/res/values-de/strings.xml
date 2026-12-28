@@ -1,6 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name" translatable="false">PieLab</string>
     <string name="app_tagline">Präzisions-Werkbank für Pizzateig</string>
     <string name="shortcut_neapolitan_short">Neapolitanisch 24h</string>
     <string name="shortcut_neapolitan_long">Neapolitanische 24h Kaltgare laden</string>
