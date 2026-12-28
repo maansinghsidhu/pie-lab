@@ -87,6 +87,23 @@ fun BenchScreen(
     ) {
         StyleSwitcherRow(selected = spec.style, onSelect = onSelectStyle)
 
+        BenchActionsBar(
+            onSaveClick = { showSaveDialog = true },
+            onShareClick = {
+                val text = ExportEngine.formatShareSummary(spec, calc)
+                val intent =
+                    Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    }
+                runCatching {
+                    context.startActivity(Intent.createChooser(intent, null))
+                }
+            },
+            onExportCsv = onExportCsv,
+            onExportPdf = onExportPdf,
+        )
+
         PanGeometrySection(
             uiState = uiState,
             onPanShapeChange = onPanShapeChange,
@@ -98,59 +115,6 @@ fun BenchScreen(
             uiState = uiState,
             onUpdateSpec = onUpdateSpec,
         )
-
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Button(
-                onClick = { showSaveDialog = true },
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_save_formula"),
-            ) {
-                Text(stringResource(R.string.bench_action_save))
-            }
-            OutlinedButton(
-                onClick = {
-                    val text = ExportEngine.formatShareSummary(spec, calc)
-                    val intent =
-                        Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, text)
-                        }
-                    runCatching {
-                        context.startActivity(Intent.createChooser(intent, null))
-                    }
-                },
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_share_text"),
-            ) {
-                Text(stringResource(R.string.bench_action_share))
-            }
-            OutlinedButton(
-                onClick = onExportCsv,
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_csv"),
-            ) {
-                Text(stringResource(R.string.bench_action_csv))
-            }
-            OutlinedButton(
-                onClick = onExportPdf,
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_pdf"),
-            ) {
-                Text(stringResource(R.string.bench_action_pdf))
-            }
-        }
         Spacer(modifier = Modifier.height(12.dp))
     }
 
@@ -163,6 +127,58 @@ fun BenchScreen(
                 onSaveFormula(name)
             },
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BenchActionsBar(
+    onSaveClick: () -> Unit,
+    onShareClick: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onSaveClick,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_save_formula"),
+        ) {
+            Text(stringResource(R.string.bench_action_save))
+        }
+        OutlinedButton(
+            onClick = onShareClick,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_share_text"),
+        ) {
+            Text(stringResource(R.string.bench_action_share))
+        }
+        OutlinedButton(
+            onClick = onExportCsv,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_export_csv"),
+        ) {
+            Text(stringResource(R.string.bench_action_csv))
+        }
+        OutlinedButton(
+            onClick = onExportPdf,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_export_pdf"),
+        ) {
+            Text(stringResource(R.string.bench_action_pdf))
+        }
     }
 }
 
@@ -526,13 +542,17 @@ private fun SaveFormulaDialog(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .semantics { testTagsAsResourceId = true }
                         .testTag("input_formula_name"),
             )
         },
         confirmButton = {
             Button(
                 onClick = { onSave(name) },
-                modifier = Modifier.testTag("btn_confirm_save_formula"),
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_save_formula"),
             ) {
                 Text(stringResource(R.string.dialog_save))
             }

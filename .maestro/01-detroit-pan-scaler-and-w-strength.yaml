@@ -11,12 +11,6 @@ appId: com.northfield.pielab
 - assertVisible:
     id: "chip_pan_rect"
 - tapOn:
-    id: "btn_balls_inc"
-- scrollUntilVisible:
-    element:
-      id: "btn_save_formula"
-    direction: DOWN
-- tapOn:
     id: "btn_save_formula"
 - tapOn:
     id: "input_formula_name"
