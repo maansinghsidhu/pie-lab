@@ -3,11 +3,11 @@ package com.northfield.pielab.ui
 import android.app.Application
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
 import android.net.Uri
 import androidx.core.content.FileProvider
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.pielab.PieLabApplication
 import com.northfield.pielab.R
@@ -29,12 +29,16 @@ import com.northfield.pielab.domain.PanScaler
 import com.northfield.pielab.domain.PanShape
 import com.northfield.pielab.domain.PizzaStyle
 import com.northfield.pielab.widget.FermentCountdownWidget
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.UUID
 
@@ -63,8 +67,9 @@ data class PieLabUiState(
     val snackbarMessage: String? = null,
 )
 
-class PieLabViewModel(
+class PieLabViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
     private val app = application as PieLabApplication
     private val dao = app.database.pieLabDao()
@@ -73,7 +78,23 @@ class PieLabViewModel(
     private val diagnosticService = app.diagnosticService
     private val cloudSyncService = app.cloudSyncService
 
-    private val _uiState = MutableStateFlow(PieLabUiState())
+    private val restoredDeck =
+        savedStateHandle.get<String>(KEY_DECK)
+            ?.let { raw -> runCatching { PieLabDeck.valueOf(raw) }.getOrNull() }
+            ?: PieLabDeck.BENCH
+    private val restoredSpec =
+        savedStateHandle.get<String>(KEY_SPEC)
+            ?.let { raw -> runCatching { Json.decodeFromString<DoughFormulaSpec>(raw) }.getOrNull() }
+            ?: PanScaler.forStyle(PizzaStyle.NEAPOLITAN)
+
+    private val _uiState =
+        MutableStateFlow(
+            PieLabUiState(
+                activeDeck = restoredDeck,
+                spec = restoredSpec,
+                calculation = PanScaler.calculate(restoredSpec),
+            ),
+        )
     val uiState: StateFlow<PieLabUiState> = _uiState.asStateFlow()
 
     init {
@@ -117,6 +138,7 @@ class PieLabViewModel(
     }
 
     fun selectDeck(deck: PieLabDeck) {
+        savedStateHandle[KEY_DECK] = deck.name
         _uiState.update { it.copy(activeDeck = deck) }
     }
 
@@ -137,6 +159,7 @@ class PieLabViewModel(
     }
 
     fun updateSpec(newSpec: DoughFormulaSpec) {
+        savedStateHandle[KEY_SPEC] = Json.encodeToString(newSpec)
         _uiState.update { current ->
             current.copy(
                 spec = newSpec,
@@ -250,10 +273,7 @@ class PieLabViewModel(
         _uiState.update { it.copy(selectedCrustPhotoUri = uri) }
     }
 
-    fun runCrustDiagnostic(
-        bitmap: Bitmap?,
-        symptoms: String,
-    ) {
+    fun runCrustDiagnostic(symptoms: String) {
         viewModelScope.launch {
             if (_uiState.value.billing.tier != AppTier.PRO) {
                 _uiState.update {
@@ -265,7 +285,13 @@ class PieLabViewModel(
                 return@launch
             }
             _uiState.update { it.copy(isAnalyzingCrust = true) }
-            val result = diagnosticService.analyzeCrust(_uiState.value.spec, bitmap, symptoms)
+            val current = _uiState.value
+            val result =
+                diagnosticService.analyzeCrustFromUri(
+                    spec = current.spec,
+                    photoUri = current.selectedCrustPhotoUri,
+                    symptomNotes = symptoms,
+                )
             dao.upsertAiDiagnostic(
                 AiDiagnosticEntity(
                     id = UUID.randomUUID().toString(),
@@ -330,20 +356,40 @@ class PieLabViewModel(
         }
     }
 
-    fun exportCsvIntent(context: Context): Intent? =
-        buildExportIntent(context, "pielab_schedule.csv", "text/csv") { file ->
-            file.writeText(ExportEngine.buildCsvSchedule(_uiState.value.spec, _uiState.value.calculation))
+    fun exportCsvAndShare(
+        context: Context,
+        onReady: (Intent) -> Unit,
+    ) {
+        viewModelScope.launch {
+            val intent =
+                withContext(Dispatchers.IO) {
+                    buildExportIntent(context, "pielab_schedule.csv", "text/csv") { file ->
+                        val csv = ExportEngine.buildCsvSchedule(_uiState.value.spec, _uiState.value.calculation)
+                        file.writeText(csv)
+                    }
+                }
+            if (intent != null) onReady(intent)
         }
+    }
 
-    fun exportPdfIntent(context: Context): Intent? {
+    fun exportPdfAndShare(
+        context: Context,
+        onReady: (Intent) -> Unit,
+    ) {
         if (_uiState.value.billing.tier != AppTier.PRO) {
             _uiState.update { it.copy(showPaywallSheet = true) }
-            return null
+            return
         }
-        return buildExportIntent(context, "pielab_prep_sheet.pdf", "application/pdf") { file ->
-            file.outputStream().use { out ->
-                ExportEngine.writePrepSheetPdf(_uiState.value.spec, _uiState.value.calculation, out)
-            }
+        viewModelScope.launch {
+            val intent =
+                withContext(Dispatchers.IO) {
+                    buildExportIntent(context, "pielab_prep_sheet.pdf", "application/pdf") { file ->
+                        file.outputStream().use { out ->
+                            ExportEngine.writePrepSheetPdf(_uiState.value.spec, _uiState.value.calculation, out)
+                        }
+                    }
+                }
+            if (intent != null) onReady(intent)
         }
     }
 
@@ -417,5 +463,7 @@ class PieLabViewModel(
 
     companion object {
         private const val FREE_FORMULA_LIMIT = 5
+        private const val KEY_DECK = "active_deck"
+        private const val KEY_SPEC = "active_spec_json"
     }
 }

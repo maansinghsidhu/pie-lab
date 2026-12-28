@@ -235,6 +235,13 @@ class CloudSyncService(
         for (doc in remoteFlours.documents) {
             mapToFlour(doc.id, doc.data ?: continue)?.let { dao.upsertFlour(it) }
         }
+        val remoteLogs =
+            db.collection("users").document(uid)
+                .collection("records").document("bake_logs")
+                .collection("items").get().await()
+        for (doc in remoteLogs.documents) {
+            mapToBakeLog(doc.id, doc.data ?: continue)?.let { dao.upsertBakeLog(it) }
+        }
     }
 
     private fun tenantAuth(): FirebaseAuth =
@@ -373,15 +380,23 @@ class CloudSyncService(
             "createdAtEpochMs" to b.createdAtEpochMs,
         )
 
-    @Suppress("unused")
-    private fun diagnosticToMap(d: AiDiagnosticEntity): Map<String, Any> =
-        mapOf(
-            "fermentationState" to d.fermentationState,
-            "heatBalance" to d.heatBalance,
-            "summary" to d.summary,
-            "hydrationDeltaPct" to d.hydrationDeltaPct,
-            "coldHoursDelta" to d.coldHoursDelta,
-            "sourceMode" to d.sourceMode,
-            "createdAtEpochMs" to d.createdAtEpochMs,
+    private fun mapToBakeLog(
+        id: String,
+        m: Map<String, Any>,
+    ): BakeLogEntity? {
+        val formulaName = m["formulaName"] as? String ?: return null
+        return BakeLogEntity(
+            id = id,
+            formulaName = formulaName,
+            styleName = m.str("styleName", "NEAPOLITAN"),
+            hydrationPct = m.dbl("hydrationPct", 62.0),
+            targetW = m.intVal("targetW", 280),
+            totalFermentHours = m.intVal("totalFermentHours", 24),
+            ovenTempC = m.intVal("ovenTempC", 430),
+            crumbScore = m.intVal("crumbScore", 4),
+            leopardingScore = m.intVal("leopardingScore", 4),
+            notes = m.str("notes", ""),
+            createdAtEpochMs = m.lng("createdAtEpochMs", System.currentTimeMillis()),
         )
+    }
 }

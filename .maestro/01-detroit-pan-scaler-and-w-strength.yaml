@@ -1,0 +1,33 @@
+appId: com.northfield.pielab
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "txt_ball_weight"
+- assertVisible:
+    id: "pan_geometry_canvas"
+- tapOn:
+    id: "chip_style_detroit"
+- assertVisible:
+    id: "chip_pan_rect"
+- tapOn:
+    id: "btn_balls_inc"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_formula"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_formula"
+- tapOn:
+    id: "input_formula_name"
+- eraseText: 30
+- inputText: "Detroit House"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_save_formula"
+- takeScreenshot: "maestro-artifacts/01-detroit-bench"
+- tapOn:
+    id: "nav_flour_curve"
+- assertVisible:
+    id: "txt_flour_blend_result"
+- takeScreenshot: "maestro-artifacts/01-w-strength"

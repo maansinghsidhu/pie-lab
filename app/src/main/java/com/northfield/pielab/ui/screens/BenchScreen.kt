@@ -38,7 +38,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,14 +68,14 @@ fun BenchScreen(
     onGeometryDrag: (Double, Double) -> Unit,
     onUpdateSpec: (DoughFormulaSpec) -> Unit,
     onSaveFormula: (String) -> Unit,
-    onExportCsv: () -> Intent?,
-    onExportPdf: () -> Intent?,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val spec = uiState.spec
     val calc = uiState.calculation
-    var showSaveDialog by remember { mutableStateOf(false) }
+    var showSaveDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier =
@@ -121,7 +121,9 @@ fun BenchScreen(
                             type = "text/plain"
                             putExtra(Intent.EXTRA_TEXT, text)
                         }
-                    context.startActivity(Intent.createChooser(intent, null))
+                    runCatching {
+                        context.startActivity(Intent.createChooser(intent, null))
+                    }
                 },
                 modifier =
                     Modifier
@@ -131,9 +133,7 @@ fun BenchScreen(
                 Text(stringResource(R.string.bench_action_share))
             }
             OutlinedButton(
-                onClick = {
-                    onExportCsv()?.let { context.startActivity(Intent.createChooser(it, null)) }
-                },
+                onClick = onExportCsv,
                 modifier =
                     Modifier
                         .heightIn(min = 48.dp)
@@ -142,9 +142,7 @@ fun BenchScreen(
                 Text(stringResource(R.string.bench_action_csv))
             }
             OutlinedButton(
-                onClick = {
-                    onExportPdf()?.let { context.startActivity(Intent.createChooser(it, null)) }
-                },
+                onClick = onExportPdf,
                 modifier =
                     Modifier
                         .heightIn(min = 48.dp)
@@ -229,6 +227,10 @@ private fun PanGeometrySection(
                 Text(
                     text = stringResource(R.string.bench_pan_geometry_title),
                     style = MaterialTheme.typography.titleLarge,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
                 )
                 Text(
                     text = stringResource(R.string.bench_ball_weight_fmt, calc.ballWeightGrams),
@@ -280,6 +282,10 @@ private fun PanGeometrySection(
                             R.string.bench_crust_profile_label,
                         ) + ": " + stringResource(profileStringRes(calc.crustProfile)),
                     style = MaterialTheme.typography.bodyMedium,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
                 )
                 Text(
                     text = stringResource(R.string.bench_total_batch_fmt, calc.totalDoughWeightGrams),
@@ -506,7 +512,7 @@ private fun SaveFormulaDialog(
     onDismiss: () -> Unit,
     onSave: (String) -> Unit,
 ) {
-    var name by remember { mutableStateOf(initialName) }
+    var name by rememberSaveable { mutableStateOf(initialName) }
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },

@@ -16,6 +16,10 @@
 -keepclasseswithmembers class com.northfield.pielab.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+-keepclassmembers enum com.northfield.pielab.domain.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
 
 # Room & SQLite
 -keep class * extends androidx.room.RoomDatabase { *; }

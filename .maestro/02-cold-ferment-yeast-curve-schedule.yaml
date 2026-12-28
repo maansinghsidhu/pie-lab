@@ -1,0 +1,19 @@
+appId: com.northfield.pielab
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_flour_curve"
+- assertVisible:
+    id: "yeast_curve_canvas"
+- tapOn:
+    id: "chip_yeast_biga"
+- assertVisible:
+    id: "txt_yeast_dose"
+- scrollUntilVisible:
+    element:
+      id: "btn_start_ferment_timer"
+    direction: DOWN
+- tapOn:
+    id: "btn_start_ferment_timer"
+- takeScreenshot: "maestro-artifacts/02-ferment-curve"

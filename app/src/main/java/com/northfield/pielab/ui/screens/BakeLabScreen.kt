@@ -2,8 +2,6 @@
 
 package com.northfield.pielab.ui.screens
 
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -37,11 +35,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -59,15 +56,14 @@ import kotlin.math.roundToInt
 fun BakeLabScreen(
     uiState: PieLabUiState,
     onSelectPhoto: (Uri?) -> Unit,
-    onRunDiagnostic: (Bitmap?, String) -> Unit,
+    onRunDiagnostic: (String) -> Unit,
     onApplyDiagnosis: () -> Unit,
     onLogBake: (Int, Int, Int, String) -> Unit,
     onOpenPaywall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    var symptoms by remember { mutableStateOf("") }
-    var showLogDialog by remember { mutableStateOf(false) }
+    var symptoms by rememberSaveable { mutableStateOf("") }
+    var showLogDialog by rememberSaveable { mutableStateOf(false) }
 
     val picker =
         rememberLauncherForActivityResult(
@@ -93,17 +89,7 @@ fun BakeLabScreen(
                     PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
                 )
             },
-            onAnalyze = {
-                val bmp =
-                    uiState.selectedCrustPhotoUri?.let { uri ->
-                        runCatching {
-                            context.contentResolver.openInputStream(uri)?.use { stream ->
-                                BitmapFactory.decodeStream(stream)
-                            }
-                        }.getOrNull()
-                    }
-                onRunDiagnostic(bmp, symptoms)
-            },
+            onAnalyze = { onRunDiagnostic(symptoms) },
             onApplyDiagnosis = onApplyDiagnosis,
             onOpenPaywall = onOpenPaywall,
         )
@@ -337,6 +323,10 @@ private fun BakeLogSection(
                 Text(
                     text = stringResource(R.string.bake_log_title),
                     style = MaterialTheme.typography.titleLarge,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
                 )
                 Button(
                     onClick = onOpenLogDialog,
@@ -385,10 +375,10 @@ private fun LogBakeDialog(
     onDismiss: () -> Unit,
     onSave: (Int, Int, Int, String) -> Unit,
 ) {
-    var ovenTemp by remember { mutableStateOf("430") }
-    var crumb by remember { mutableFloatStateOf(4f) }
-    var leopard by remember { mutableFloatStateOf(4f) }
-    var notes by remember { mutableStateOf("") }
+    var ovenTemp by rememberSaveable { mutableStateOf("430") }
+    var crumb by rememberSaveable { mutableFloatStateOf(4f) }
+    var leopard by rememberSaveable { mutableFloatStateOf(4f) }
+    var notes by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

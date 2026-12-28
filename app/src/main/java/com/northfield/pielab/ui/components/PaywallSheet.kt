@@ -33,7 +33,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +58,7 @@ fun PaywallSheet(
     onToggleDebugPreview: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
-    var selectedId by remember { mutableStateOf(PieLabProducts.PRO_YEARLY) }
+    var selectedId by rememberSaveable { mutableStateOf(PieLabProducts.PRO_YEARLY) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(
@@ -248,7 +248,14 @@ private fun PlanOptionCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
+            )
             Text(text = price, style = MaterialTheme.typography.labelSmall)
         }
     }

@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.pielab.R
@@ -97,8 +98,20 @@ fun PieLabApp(viewModel: PieLabViewModel) {
                             onGeometryDrag = viewModel::adjustPanByDrag,
                             onUpdateSpec = viewModel::updateSpec,
                             onSaveFormula = viewModel::saveFormula,
-                            onExportCsv = { viewModel.exportCsvIntent(context) },
-                            onExportPdf = { viewModel.exportPdfIntent(context) },
+                            onExportCsv = {
+                                viewModel.exportCsvAndShare(context) { intent ->
+                                    runCatching {
+                                        context.startActivity(Intent.createChooser(intent, null))
+                                    }
+                                }
+                            },
+                            onExportPdf = {
+                                viewModel.exportPdfAndShare(context) { intent ->
+                                    runCatching {
+                                        context.startActivity(Intent.createChooser(intent, null))
+                                    }
+                                }
+                            },
                         )
                     PieLabDeck.FLOUR_CURVE ->
                         FlourCurveScreen(
@@ -169,7 +182,12 @@ private fun PieLabTopBar(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column {
+                Column(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
+                ) {
                     Text(
                         text = stringResource(R.string.app_name),
                         style = MaterialTheme.typography.headlineMedium,
@@ -210,28 +228,52 @@ private fun PieLabDeckBar(
             selected = activeDeck == PieLabDeck.BENCH,
             onClick = { onSelectDeck(PieLabDeck.BENCH) },
             icon = { Icon(Icons.Default.PieChart, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_bench)) },
+            label = {
+                Text(
+                    text = stringResource(R.string.nav_bench),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             modifier = Modifier.testTag("nav_bench"),
         )
         NavigationBarItem(
             selected = activeDeck == PieLabDeck.FLOUR_CURVE,
             onClick = { onSelectDeck(PieLabDeck.FLOUR_CURVE) },
             icon = { Icon(Icons.Default.Science, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_flour_curve)) },
+            label = {
+                Text(
+                    text = stringResource(R.string.nav_flour_curve),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             modifier = Modifier.testTag("nav_flour_curve"),
         )
         NavigationBarItem(
             selected = activeDeck == PieLabDeck.BAKE_LAB,
             onClick = { onSelectDeck(PieLabDeck.BAKE_LAB) },
             icon = { Icon(Icons.Default.Analytics, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_bake_lab)) },
+            label = {
+                Text(
+                    text = stringResource(R.string.nav_bake_lab),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             modifier = Modifier.testTag("nav_bake_lab"),
         )
         NavigationBarItem(
             selected = activeDeck == PieLabDeck.PANTRY_SYNC,
             onClick = { onSelectDeck(PieLabDeck.PANTRY_SYNC) },
             icon = { Icon(Icons.Default.Inventory2, contentDescription = null) },
-            label = { Text(stringResource(R.string.nav_pantry_sync)) },
+            label = {
+                Text(
+                    text = stringResource(R.string.nav_pantry_sync),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             modifier = Modifier.testTag("nav_pantry_sync"),
         )
     }
