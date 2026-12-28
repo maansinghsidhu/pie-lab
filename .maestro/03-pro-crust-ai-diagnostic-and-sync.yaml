@@ -1,0 +1,36 @@
+appId: com.northfield.pielab
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "btn_pro_badge"
+- assertVisible:
+    id: "paywall_sheet"
+- tapOn:
+    id: "switch_debug_pro_preview"
+- assertVisible:
+    id: "txt_paywall_pro_active"
+- tapOn:
+    id: "btn_close_paywall"
+- tapOn:
+    id: "nav_bake_lab"
+- tapOn:
+    id: "input_ai_symptoms"
+- inputText: "dense tight crumb"
+- hideKeyboard
+- tapOn:
+    id: "btn_run_ai_diagnostic"
+- extendedWaitUntil:
+    visible:
+      id: "box_ai_diagnosis"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/03-pro-ai-coach"
+- tapOn:
+    id: "nav_pantry_sync"
+- scrollUntilVisible:
+    element:
+      id: "btn_sign_in_google"
+    direction: DOWN
+- assertVisible:
+    id: "btn_sign_in_google"
+- takeScreenshot: "maestro-artifacts/03-cloud-sync"

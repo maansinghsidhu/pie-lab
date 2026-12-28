@@ -38,7 +38,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,14 +68,14 @@ fun BenchScreen(
     onGeometryDrag: (Double, Double) -> Unit,
     onUpdateSpec: (DoughFormulaSpec) -> Unit,
     onSaveFormula: (String) -> Unit,
-    onExportCsv: () -> Intent?,
-    onExportPdf: () -> Intent?,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val spec = uiState.spec
     val calc = uiState.calculation
-    var showSaveDialog by remember { mutableStateOf(false) }
+    var showSaveDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier =
@@ -86,6 +86,23 @@ fun BenchScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         StyleSwitcherRow(selected = spec.style, onSelect = onSelectStyle)
+
+        BenchActionsBar(
+            onSaveClick = { showSaveDialog = true },
+            onShareClick = {
+                val text = ExportEngine.formatShareSummary(spec, calc)
+                val intent =
+                    Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    }
+                runCatching {
+                    context.startActivity(Intent.createChooser(intent, null))
+                }
+            },
+            onExportCsv = onExportCsv,
+            onExportPdf = onExportPdf,
+        )
 
         PanGeometrySection(
             uiState = uiState,
@@ -98,61 +115,6 @@ fun BenchScreen(
             uiState = uiState,
             onUpdateSpec = onUpdateSpec,
         )
-
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Button(
-                onClick = { showSaveDialog = true },
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_save_formula"),
-            ) {
-                Text(stringResource(R.string.bench_action_save))
-            }
-            OutlinedButton(
-                onClick = {
-                    val text = ExportEngine.formatShareSummary(spec, calc)
-                    val intent =
-                        Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, text)
-                        }
-                    context.startActivity(Intent.createChooser(intent, null))
-                },
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_share_text"),
-            ) {
-                Text(stringResource(R.string.bench_action_share))
-            }
-            OutlinedButton(
-                onClick = {
-                    onExportCsv()?.let { context.startActivity(Intent.createChooser(it, null)) }
-                },
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_csv"),
-            ) {
-                Text(stringResource(R.string.bench_action_csv))
-            }
-            OutlinedButton(
-                onClick = {
-                    onExportPdf()?.let { context.startActivity(Intent.createChooser(it, null)) }
-                },
-                modifier =
-                    Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_pdf"),
-            ) {
-                Text(stringResource(R.string.bench_action_pdf))
-            }
-        }
         Spacer(modifier = Modifier.height(12.dp))
     }
 
@@ -165,6 +127,58 @@ fun BenchScreen(
                 onSaveFormula(name)
             },
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BenchActionsBar(
+    onSaveClick: () -> Unit,
+    onShareClick: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onSaveClick,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_save_formula"),
+        ) {
+            Text(stringResource(R.string.bench_action_save))
+        }
+        OutlinedButton(
+            onClick = onShareClick,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_share_text"),
+        ) {
+            Text(stringResource(R.string.bench_action_share))
+        }
+        OutlinedButton(
+            onClick = onExportCsv,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_export_csv"),
+        ) {
+            Text(stringResource(R.string.bench_action_csv))
+        }
+        OutlinedButton(
+            onClick = onExportPdf,
+            modifier =
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_export_pdf"),
+        ) {
+            Text(stringResource(R.string.bench_action_pdf))
+        }
     }
 }
 
@@ -229,6 +243,10 @@ private fun PanGeometrySection(
                 Text(
                     text = stringResource(R.string.bench_pan_geometry_title),
                     style = MaterialTheme.typography.titleLarge,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
                 )
                 Text(
                     text = stringResource(R.string.bench_ball_weight_fmt, calc.ballWeightGrams),
@@ -280,6 +298,10 @@ private fun PanGeometrySection(
                             R.string.bench_crust_profile_label,
                         ) + ": " + stringResource(profileStringRes(calc.crustProfile)),
                     style = MaterialTheme.typography.bodyMedium,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
                 )
                 Text(
                     text = stringResource(R.string.bench_total_batch_fmt, calc.totalDoughWeightGrams),
@@ -506,7 +528,7 @@ private fun SaveFormulaDialog(
     onDismiss: () -> Unit,
     onSave: (String) -> Unit,
 ) {
-    var name by remember { mutableStateOf(initialName) }
+    var name by rememberSaveable { mutableStateOf(initialName) }
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
@@ -520,13 +542,17 @@ private fun SaveFormulaDialog(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .semantics { testTagsAsResourceId = true }
                         .testTag("input_formula_name"),
             )
         },
         confirmButton = {
             Button(
                 onClick = { onSave(name) },
-                modifier = Modifier.testTag("btn_confirm_save_formula"),
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_save_formula"),
             ) {
                 Text(stringResource(R.string.dialog_save))
             }

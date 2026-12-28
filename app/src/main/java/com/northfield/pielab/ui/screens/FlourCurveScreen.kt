@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.pielab.R
 import com.northfield.pielab.domain.AppTier
@@ -196,6 +197,7 @@ private fun FlourSelectorButton(
             Text(
                 text = "$label: ${selected.name} (W${selected.wStrength})",
                 maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.labelLarge,
             )
         }
@@ -406,7 +408,14 @@ private fun StyleMatrixCard(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text(text = row.style.name, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = row.style.name,
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier =
+                                Modifier
+                                    .weight(1f)
+                                    .padding(end = 8.dp),
+                        )
                         Text(
                             text =
                                 "W${row.wRange.first}-${row.wRange.last} · " +

@@ -31,7 +31,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -66,7 +66,8 @@ fun PantrySyncScreen(
     onOpenPaywall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var showFlourDialog by remember { mutableStateOf(false) }
+    var showFlourDialog by rememberSaveable { mutableStateOf(false) }
+    var showDeleteCloudDialog by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier =
@@ -92,7 +93,7 @@ fun PantrySyncScreen(
             onSignInGoogle = onSignInGoogle,
             onSyncNow = onSyncNow,
             onSignOut = onSignOut,
-            onDeleteCloudData = onDeleteCloudData,
+            onDeleteCloudData = { showDeleteCloudDialog = true },
             onOpenPaywall = onOpenPaywall,
         )
 
@@ -113,6 +114,31 @@ fun PantrySyncScreen(
             onSave = { name, w, protein ->
                 showFlourDialog = false
                 onAddCustomFlour(name, w, protein)
+            },
+        )
+    }
+
+    if (showDeleteCloudDialog) {
+        AlertDialog(
+            onDismissRequest = { showDeleteCloudDialog = false },
+            modifier = Modifier.semantics { testTagsAsResourceId = true },
+            title = { Text(stringResource(R.string.sync_delete_cloud)) },
+            text = { Text(stringResource(R.string.dialog_confirm_delete)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showDeleteCloudDialog = false
+                        onDeleteCloudData()
+                    },
+                    modifier = Modifier.testTag("btn_confirm_delete_cloud"),
+                ) {
+                    Text(stringResource(R.string.dialog_confirm_delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteCloudDialog = false }) {
+                    Text(stringResource(R.string.dialog_cancel))
+                }
             },
         )
     }
@@ -206,6 +232,10 @@ private fun CustomFloursCard(
                 Text(
                     text = stringResource(R.string.pantry_custom_flours_title),
                     style = MaterialTheme.typography.titleLarge,
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
                 )
                 Button(
                     onClick = onOpenAddFlour,
@@ -222,7 +252,14 @@ private fun CustomFloursCard(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text(text = flour.name, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = flour.name,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier =
+                            Modifier
+                                .weight(1f)
+                                .padding(end = 8.dp),
+                    )
                     Text(
                         text = "W${flour.wStrength} · ${flour.proteinPct}%",
                         style = MaterialTheme.typography.labelSmall,
@@ -398,7 +435,9 @@ private fun SettingsCard(
                         Uri.parse(
                             "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#pie-lab",
                         )
-                    context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    runCatching {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    }
                 },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
@@ -438,9 +477,9 @@ private fun AddFlourDialog(
     onDismiss: () -> Unit,
     onSave: (String, Int, Double) -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var wText by remember { mutableStateOf("290") }
-    var proteinText by remember { mutableStateOf("12.8") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var wText by rememberSaveable { mutableStateOf("290") }
+    var proteinText by rememberSaveable { mutableStateOf("12.8") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

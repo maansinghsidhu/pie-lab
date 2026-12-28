@@ -2,6 +2,8 @@ package com.northfield.pielab.data.ai
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
@@ -21,6 +23,33 @@ data class CrustDiagnosisResult(
 
 class CrustDiagnosticService(context: Context) {
     private val appContext = context.applicationContext
+
+    suspend fun analyzeCrustFromUri(
+        spec: DoughFormulaSpec,
+        photoUri: Uri?,
+        symptomNotes: String,
+    ): CrustDiagnosisResult =
+        withContext(Dispatchers.IO) {
+            val bitmap = photoUri?.let { decodeDownsampledBitmap(it) }
+            analyzeCrust(spec, bitmap, symptomNotes)
+        }
+
+    private fun decodeDownsampledBitmap(uri: Uri): Bitmap? =
+        runCatching {
+            val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            appContext.contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, opts)
+            }
+            var sample = 1
+            val maxDim = maxOf(opts.outWidth, opts.outHeight)
+            while (maxDim / sample > 1024) {
+                sample *= 2
+            }
+            val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
+            appContext.contentResolver.openInputStream(uri)?.use { stream ->
+                BitmapFactory.decodeStream(stream, null, decodeOpts)
+            }
+        }.getOrNull()
 
     suspend fun analyzeCrust(
         spec: DoughFormulaSpec,
